@@ -31,9 +31,19 @@ class MrzPayload(BaseModel):
     dg12Raw: Optional[str] = None
 
     dg11Raw: Optional[str] = None
+    installmentStartDate: Optional[str] = None
 
     # DG2
     faceImageBase64: Optional[str] = None
+
+    totalAmount: Optional[float] = None
+    interestRate: Optional[float] = None
+    months: Optional[int] = None
+    downPayment: Optional[float] = None
+    totalInterest: Optional[float] = None
+    totalWithInterest: Optional[float] = None
+    finalTotal: Optional[float] = None
+    monthlyPayment: Optional[float] = None
 
 
 # ✅ تنظيف وتحليل DG12
@@ -109,7 +119,12 @@ def parse_dg11(text: str) -> Dict[str, str]:
 async def receive_mrz_data(data: MrzPayload):
     print("📥 تم استلام البيانات من الهاتف:")
     print(f"first name {data.firstName}")
+    print(f"first name {data.installmentStartDate}")
     print(f"last name {data.lastName}")
+    print(f"last name {data.totalAmount}")
+    print(f"last name {data.interestRate}")
+    print(f"last name {data.months}")
+    print(f"last name {data.monthlyPayment}")
     print(f"رقم الوثيقة: {data.documentNumber}")
     print(f"تاريخ الميلاد: {data.dateOfBirth}")
     print(len(data.dateOfBirth))
@@ -137,14 +152,14 @@ async def receive_mrz_data(data: MrzPayload):
         "telephone": "0666228894",
         "ccp": "06662288 cle: 33",
         "numperiden": parsed_dg11.get("identifier", ""),
-        "date_ident": parsed_dg12.get("cartintity birthday",""),
+        "date_ident": parsed_dg12.get("cartintity birthday", ""),
         "adresse": " حي البياضة الشوايحة",
         "price_prim": "200000 دج",
         "perc": "10%",
         "allprice": "123456 دج",
         "numcute": "24",
         "montontperm": "12345678 دج",
-        "datecute": "2026-01-12",
+        "datecute": data.installmentStartDate,
         "ncompte": "حساب رقم : 123455666 مفتاح : 33",
     }
 

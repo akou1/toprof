@@ -115,6 +115,9 @@ def fill_pdf_form(template_path: str, output_path: str, datar: dict):
     draw_installment_table(can, table_data, x=100, y=440)
     # draw_installment_table(can, table_data, x=100, y=255)
 
+
+    
+      
     can.save()
     packet.seek(0)
 
