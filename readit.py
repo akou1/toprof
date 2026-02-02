@@ -1,16 +1,12 @@
 import io
 import os
 from reportlab.lib.pagesizes import landscape, A4
-
-# بدلاً من A4 العادية
-
 from PyPDF2 import PdfReader, PdfWriter
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
-# 1. إعداد الخط (تأكد من وجود الملف في مجلد المشروع)
 try:
     pdfmetrics.registerFont(TTFont("ArabicFontb", "Calibrib.ttf"))
 except:
@@ -134,3 +130,5 @@ def generate_ccp_page(data):
     #     "foit": "229999944444",
     # }
     # generate_ccp_page(sample)
+
+   
