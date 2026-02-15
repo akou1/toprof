@@ -136,23 +136,23 @@ def fill_pdf_form(template_path: str, output_path: str, datar: dict):
 
 
 # بيانات الإدخال
-# datar = {
-#     "name": " ابتسا تاسب تات عكّو",
-#     "lastname": "بن يوسف",
-#     "place_necence": "غرداية، الجزائر",
-#     "date_necence": "13/02/1996",
-#     "telephone": "0666228894",
-#     "ccp": "06662288 cle: 33",
-#     "numperiden": "234567890098765",
-#     "date_ident": "13/02/1998",
-#     "adresse": " حي البياضة الشوايحة",
-#     "price_prim": "200000 دج",
-#     "perc": "10%",
-#     "allprice": "123456 دج",
-#     "numcute": "24",
-#     "montontperm": "12345678 دج",
-#     "datecute": "2026-01-12",
-#     "ncompte": "حساب رقم : 123455666 مفتاح : 33",
-# }
+datar = {
+    "name": " ابتسا تاسب تات عكّو",
+    "lastname": "بن يوسف",
+    "place_necence": "غرداية، الجزائر",
+    "date_necence": "13/02/1996",
+    "telephone": "0666228894",
+    "ccp": "06662288 cle: 33",
+    "numperiden": "234567890098765",
+    "date_ident": "13/02/1998",
+    "adresse": " حي البياضة الشوايحة",
+    "price_prim": "200000 دج",
+    "perc": "10%",
+    "allprice": "123456 دج",
+    "numcute": "24",
+    "montontperm": "12345678 دج",
+    "datecute": "2026-01-12",
+    "ncompte": "حساب رقم : 123455666 مفتاح : 33",
+}
 
-# fill_pdf_form("form.pdf", "filled_form.pdf", datar)
+fill_pdf_form("form.pdf", "filledform.pdf", datar)
