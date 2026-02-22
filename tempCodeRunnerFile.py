@@ -1,12 +1,10 @@
-sample = {
-#     "first_name": "MOHAOOEDjjjjjjj88888",
-#     "last_name": "MOHAOOEDGGGGGGhhhhhhhhhhhhhhhh",
-#     "nin": "1029384756102938499888888",
-#     "ccp_no": "12345678914444",
-#     "cle": "224444",
-#     "jour": "224444",
-#     "month": "67444",
-#     "year": "6799444",
-#     "montant": "2299999999999",
-#     "foit": "229999944444",
-# }
+final_bundle = f"{time.time()}final_to_print.pdf"
+    #     with open(final_bundle, "wb") as f:
+    #         writer.write(f)
+
+    #     # 3. إرسال أمر الطباعة (أمر واحد لـ 4 صفحات)
+    #     win32api.ShellExecute(0, "print", final_bundle, None, ".", 0)
+    #     print("✅ تم إرسال الملف الموحد للطابعة بنجاح.")
+
+    # except Exception as e:
+    #     print(f"❌ حدث خطأ: {e}")

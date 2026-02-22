@@ -31,23 +31,23 @@ def draw_fixed_grid(can, text, start_x, y, box_width, font_size=11):
         can.drawCentredString(char_x, y, char)
 
 
-def generate_ccp_page(personelinfo: dict, monthlypay: dict, mode="full"):
+def generate_ccp_page(personelinfo: dict, monthlypay: dict, output_path, mode="full"):
     template_path = "ccp.pdf"
-    output_path = "print_ready_ccp.pdf"
+    # output_path = "print_ready_ccp.pdf"
     packet = io.BytesIO()
     # can = canvas.Canvas(packet, pagesize=A4)
     can = canvas.Canvas(packet, pagesize=landscape(A4))
 
     first_name = personelinfo.get("first_name", "")[:8]
-    ccp_no = personelinfo.get("ccp_no", "")[:9]
-    nin = personelinfo.get("nin", "")[:19]
+    ccp_no = personelinfo.get("ccp", "")[:9]
+    nin = personelinfo.get("national_id", "")[:19]
     last_name = personelinfo.get("last_name", "")[:10]
     cle = personelinfo.get("cle", "")[:2]
-    jour = data.get("jour", "")[:2]
-    montant = data.get("montant", "")[:7]
-    foit = data.get("foit", "")[:2]
-    month = data.get("month", "")[:2]
-    year = data.get("year", "")[:4]
+    jour = monthlypay.get("monthly_cut", "")[:2]
+    montant = monthlypay.get("amount_1", "")[:7]
+    foit = monthlypay.get("months", "")[:2]
+    month = monthlypay.get("monthly_cut", "")[:2]
+    year = monthlypay.get("datecute", "")[:4]
     if mode == "full":
         draw_fixed_grid(can, first_name , start_x=80, y=495, box_width=14.3)
 
@@ -162,4 +162,31 @@ def generate_ccp_page(personelinfo: dict, monthlypay: dict, mode="full"):
 #         "montant": "2299999999999",
 #         "foit": "229999944444",
 #     }
-# generate_ccp_page(sample)
+
+# personelinfo = {
+#     "ccp": "444444",
+#     "cle": "69",
+#     "first_name": "تالاتلات",
+#     "last_name": "تالاتلات",
+#     "birth_date": "25-20-3838",
+#     "birth_place": "تالاتلات",
+#     "address": "تالاتلات",
+#     "national_id": "34567890567890-",
+#     "id_issue_date": "888888-880-888",
+#     "phone": "23456789989",
+# }
+
+# monthlypay = {
+#     "amount_1": "2777",
+#     "rate_1": "2222",
+#     "amount_2": "222",
+#     "rate_2": "222",
+#     "months": "27",
+#     "discount": "222",
+#     "total_raw": "222",
+#     "final_total": "222",
+#     "monthly_cut": "222",
+#     "datecute": "2022-2-2",
+# }
+
+# generate_ccp_page(personelinfo ,monthlypay , mode="full")

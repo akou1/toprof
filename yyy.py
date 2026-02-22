@@ -49,7 +49,9 @@ monthlypay = {
 
 
 fill_pdf_form("form.pdf", "filledform.pdf", personelinfo, monthlypay, mode="full")
-fill_pdf_form("form.pdf", "filledform.pdf", personelinfo, monthlypay, mode="particullair")
+fill_pdf_form("form.pdf", "filledform5.pdf", personelinfo, monthlypay, mode="particullair")
+generate_ccp_page(personelinfo, monthlypay, mode="full")
+generate_ccp_page(personelinfo, monthlypay, mode="particullair")
 
 # sample = {
 #     "first_name": "MOHAOOEDjjjjjjj88888",
